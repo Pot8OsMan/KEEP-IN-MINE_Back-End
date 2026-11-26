@@ -16,8 +16,8 @@ const addTaskToGoal = async (req,res) => {
         data: {
             userId,
             goalId,
-            title,
-            description,
+            title: title.trim(),
+            description: description?.trim() || null,
             status: status || "PLANNED",
             priority: priority || "TRIVIAL",
 

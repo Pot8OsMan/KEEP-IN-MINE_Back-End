@@ -61,8 +61,8 @@ const updateTaskByGoalId = async (req,res) => {
             id: req.params.id,
         },
         data: {
-            title,
-            description,
+            title: title.trim(),
+            description: description?.trim() || null,
             status: status || "PLANNED",
             priority: priority || "TRIVIAL",
 
@@ -78,7 +78,7 @@ const updateTaskByGoalId = async (req,res) => {
     });
 };
 
-const removetaskById = async (req, res) => {
+const removeTaskById = async (req, res) => {
     const taskItem = await prisma.task.findUnique({
         where: { id: req.params.id }
     });
@@ -103,4 +103,4 @@ const removetaskById = async (req, res) => {
     });
 }
 
-export { getAllTaskByUserId, getTaskById, updateTaskByGoalId, removetaskById };
+export { getAllTaskByUserId, getTaskById, updateTaskByGoalId, removeTaskById };

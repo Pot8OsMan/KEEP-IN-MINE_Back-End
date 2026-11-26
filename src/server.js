@@ -8,6 +8,7 @@ import authRoutes from "./routes/authRoutes.js";
 import goalsListRoutes from "./routes/goalsListRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
 import accomplishmentRoutes from "./routes/accomplishmentRoutes.js"
+import noteRoutes from "./routes/noteRoutes.js"
 
 config();
 connectDB();
@@ -26,6 +27,7 @@ app.use("/auth", authRoutes);
 app.use("/goals", goalsListRoutes);
 app.use("/tasks", taskRoutes);
 app.use("/accomplishments", accomplishmentRoutes);
+app.use("/notes", noteRoutes);
 
 const PORT = 5001;
 app.listen(PORT, () =>{

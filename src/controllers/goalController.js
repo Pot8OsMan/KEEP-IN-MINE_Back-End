@@ -64,8 +64,8 @@ const updateGoalById = async (req,res) => {
             id: req.params.id,
         },
         data: {
-            title: title,
-            description: description,
+            title: title.trim(),
+            description: description?.trim() || null,
             targetDate: targetDate,
             status: status,
         }
