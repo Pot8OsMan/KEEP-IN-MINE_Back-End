@@ -30,7 +30,7 @@ app.use("/accomplishments", accomplishmentRoutes);
 app.use("/notes", noteRoutes);
 
 const PORT = 5001;
-app.listen(PORT, () =>{
+const server = app.listen(PORT, () =>{
     console.log(`Server running on port: ${PORT}`)
 });
 
@@ -39,7 +39,7 @@ app.listen(PORT, () =>{
 // Handle unhandled promise rejections (e.g, database connection errors)
 process.on("unhandledRejection", (err) => {
     console.error("Unhandled Rejection", err);
-    ServiceWorkerRegistration.close(async () => {
+    server.close(async () => {
         await disconnectDB();
         process.exit(1);
     });
